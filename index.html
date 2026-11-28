@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Código Proteico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ebook com 56 receitas ricas em proteína: cafés da manhã, marmitas, lanches e doces, com guia de preparo, congelamento e listas de compras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: página de vendas premium e acolhedora, cara de cozinha bem cuidada
+   IDEA cartões como bandejas de marmita: cada bloco é um pote dentro de uma bandeja (moldura dupla)
+   PICTURE capa nova em cascata sobre páginas internas, com brilho lima ao fundo
+   COLOUR creme #FBF7EF, verde-floresta #1F4D3A dominante, lima #9BCB3C, laranja #F28C28 no botão
+   TYPE Outfit 800 (títulos) + Plus Jakarta Sans (texto)
+   LAYOUT laptop: título largo à esquerda, livro em cascata à direita; receitas em bento; celular: coluna única */
+:root{color-scheme:light dark;--bg:light-dark(#FBF7EF,#0f1713);--ink:light-dark(#18241e,#EEE9DE);--soft:light-dark(#53625a,#aab5ae);--card:light-dark(#ffffff,#18231e);--tray:light-dark(rgba(31,77,58,.05),rgba(255,255,255,.04));--hair:light-dark(rgba(31,77,58,.10),rgba(255,255,255,.08));--sand:light-dark(#F3EDE0,#141f1a);--forest:#1F4D3A;--deep:#143326;--lime:#9BCB3C;--orange:#F28C28;--coral:#E2603F;--berry:#B23A5B;--leaf:#2E7D4F;--ease:cubic-bezier(.32,.72,0,1);--shadow:0 30px 60px -30px rgba(20,51,38,.28),0 8px 24px -12px rgba(20,51,38,.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.04;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(34px,5vw,60px);font-weight:800;max-width:17ch}
+h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+img{display:block;max-width:100%}
+.band{padding-block:clamp(80px,11vw,150px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:6px 14px;font:600 13px/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;background:var(--tray);box-shadow:inset 0 0 0 1px var(--hair);color:var(--leaf);margin-bottom:22px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:58ch;margin-top:20px}
+/* bandeja dupla */
+.shell{background:var(--tray);box-shadow:inset 0 0 0 1px var(--hair);border-radius:32px;padding:7px}
+.core{background:var(--card);border-radius:25px;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),var(--shadow);height:100%;overflow:hidden}
+/* botão ilha */
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--orange);color:#1E1408;font:700 18px/1 Outfit,sans-serif;text-decoration:none;padding:9px 9px 9px 28px;border-radius:99px;min-height:62px;box-shadow:0 14px 30px -12px rgba(242,140,40,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.btn .ic{width:44px;height:44px;border-radius:50%;background:rgba(30,20,8,.12);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.btn .ic svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(242,140,40,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover .ic{transform:translate(3px,-1px) scale(1.06)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+/* nav ilha */
+.nav{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:7px 7px 7px 22px;border-radius:99px;background:rgba(20,51,38,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -20px rgba(0,0,0,.4);width:max-content;max-width:calc(100% - 32px)}
+.logo{font:800 18px Outfit,sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}.logo b{color:var(--lime)}
+.nav nav{display:flex;gap:20px}
+.nav nav a{color:#dbe6df;font-size:14px;text-decoration:none;transition:color .4s var(--ease)}
+.nav nav a:hover{color:#fff}
+.nav .mini{background:var(--lime);color:#14301f;font:700 14px Outfit,sans-serif;text-decoration:none;padding:11px 18px;border-radius:99px;white-space:nowrap;transition:transform .5s var(--ease)}
+.nav .mini:hover{transform:scale(1.04)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 78% 40%,rgba(155,203,60,.28),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(242,140,40,.14),transparent 60%),var(--forest);color:#F6F1E6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 130px);padding-bottom:clamp(80px,9vw,130px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto}
+.hero .eyebrow{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--lime)}
+.hero h1{font-size:clamp(40px,5.2vw,68px);font-weight:800;color:#fff;max-width:15ch}
+.hero h1 span{color:var(--lime)}
+.hero .lead{color:#cfdcd4}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.pricehint{font-size:15px;color:#b9cbbf;line-height:1.35}.pricehint b{display:block;color:#fff;font:700 24px Outfit,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:48px;max-width:600px}
+.facts div{font-size:13.5px;color:#b9cbbf;line-height:1.3;padding:16px 14px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.facts b{display:block;font:800 30px/1 Outfit,sans-serif;color:var(--lime);margin-bottom:6px}
+.book{position:relative;aspect-ratio:1/1.12;max-width:540px;width:100%;justify-self:center}
+.book img{position:absolute;border-radius:6px}
+.book .pg{width:56%;aspect-ratio:210/297;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);opacity:.92}
+.book .b1{left:0;top:14%;transform:rotate(-8deg)}
+.book .b2{right:0;top:9%;transform:rotate(7deg)}
+.book .cv{left:17%;top:0;width:66%;aspect-ratio:2/3;object-fit:cover;z-index:2;border-radius:8px;box-shadow:0 50px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+.float{animation:float 7s var(--ease) infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+/* dor */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+.pain .core{padding:32px 30px}
+.pain .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px;background:var(--tint)}
+.pain .ico svg{width:28px;height:28px}
+.pain h3{margin-bottom:10px}
+.pain p{color:var(--soft);font-size:16px}
+.turn{margin-top:56px;font:700 clamp(24px,2.8vw,34px)/1.25 Outfit,sans-serif;letter-spacing:-.02em;max-width:30ch}
+.turn b{color:var(--leaf)}
+:root:not([data-theme=light]) .turn b{color:light-dark(var(--leaf),var(--lime))}
+/* bento capítulos */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:56px}
+.ch{grid-column:span 6}
+.ch.big{grid-column:span 7;grid-row:span 2}
+.ch.side{grid-column:span 5}
+.ch.wide{grid-column:span 6}
+.ch .core{display:flex;flex-direction:column}
+.ch .ph{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 6px 0}
+.ch .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:19px}
+.ch.big .ph{grid-template-columns:1fr;flex:1}
+.ch.big .ph img{aspect-ratio:auto;height:100%;min-height:280px}
+.ch.big .ph img+img{display:none}
+.ch .tx{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
+.ch .hd{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.ch .n{font:800 52px/1 Outfit,sans-serif;color:var(--c);letter-spacing:-.04em}
+.ch .sub{color:var(--soft);font-size:15px;margin-top:3px;line-height:1.4}
+.ch ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px;font-size:15.5px}
+.ch.big ul{grid-template-columns:1fr 1fr;column-gap:20px}
+.ch li{padding-left:22px;position:relative;line-height:1.4}
+.ch li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ch li.more{color:var(--soft)}.ch li.more::before{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+/* páginas */
+.dark{background:radial-gradient(70% 60% at 50% 0%,rgba(155,203,60,.14),transparent 60%),var(--deep);color:#F2EEE4}
+.dark .lead{color:#b9cbbf}
+.dark .eyebrow{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--lime)}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px 4px 24px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 clamp(230px,24vw,290px);margin:0;scroll-snap-align:start}
+.rail .fr{padding:6px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .7s var(--ease)}
+.rail figure:hover .fr{transform:translateY(-6px) rotate(-1deg)}
+.rail img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:12px}
+.rail figcaption{font-size:15px;color:#b9cbbf;margin-top:16px;line-height:1.4}
+.rail figcaption b{color:#fff;display:block;font:600 18px Outfit,sans-serif;margin-bottom:2px}
+.railnav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .5s var(--ease),background .5s var(--ease)}
+.arrows button:hover{background:rgba(255,255,255,.16);transform:scale(1.06)}
+.arrows svg{width:20px;height:20px}
+.hint{font-size:14px;color:#91a99b}
+/* anatomia */
+.anat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.anat .shell{max-width:440px;width:100%;justify-self:center;transform:rotate(-2deg)}
+.anat .core{padding:6px}
+.anat .core img{border-radius:20px}
+.feat{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:22px}
+.feat li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.feat i{width:48px;height:48px;border-radius:16px;background:var(--tray);box-shadow:inset 0 0 0 1px var(--hair);display:grid;place-items:center;font:800 18px Outfit,sans-serif;color:var(--leaf);font-style:normal}
+.feat b{font:700 19px Outfit,sans-serif;display:block;letter-spacing:-.01em}
+.feat span{color:var(--soft);font-size:16px}
+.note{font-size:14px;color:var(--soft);margin-top:28px;max-width:56ch}
+/* extras */
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+.ex .core{display:flex;flex-direction:column}
+.ex .im{margin:6px 6px 0;border-radius:19px;overflow:hidden;background:var(--sand);aspect-ratio:5/4}
+.ex .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.ex:hover .im img{transform:scale(1.04)}
+.ex .tx{padding:24px 26px 28px}
+.ex h3{margin-bottom:8px}
+.ex p{color:var(--soft);font-size:15.5px}
+/* pra quem */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.fit .core{padding:34px 32px}
+.yes .core{background:light-dark(#eef6df,#1c2a1a)}
+.fit ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.fit li{padding-left:40px;position:relative}
+.fit li .dot{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.fit li .dot svg{width:15px;height:15px}
+.yes .dot{background:rgba(46,125,79,.14);color:var(--leaf)}
+.no .dot{background:rgba(178,58,91,.12);color:var(--berry)}
+/* oferta */
+.offer{background:radial-gradient(55% 70% at 85% 50%,rgba(155,203,60,.22),transparent 60%),var(--forest);color:#F6F1E6}
+.offer h2{color:#fff}
+.offer .eyebrow{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--lime)}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.offer .shell{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);border-radius:36px;padding:8px}
+.box{background:#FBF7EF;color:#18241e;border-radius:28px;padding:clamp(26px,3.6vw,42px);box-shadow:inset 0 1px 1px #fff,0 40px 80px -30px rgba(0,0,0,.45)}
+.box .row{display:flex;gap:18px;align-items:center;margin-bottom:6px}
+.box .row img{width:74px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+.box h3{font-size:26px}
+.box .tag{font-size:14px;color:#53625a}
+.box ul{list-style:none;padding:0;margin:22px 0 24px;display:grid;gap:12px;font-size:16px}
+.box li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.box li .dot{width:24px;height:24px;border-radius:50%;background:rgba(46,125,79,.12);color:var(--leaf);display:grid;place-items:center;margin-top:1px}
+.box li .dot svg{width:13px;height:13px}
+.price{padding:22px 0;margin-bottom:22px;border-top:1px dashed rgba(31,77,58,.2);border-bottom:1px dashed rgba(31,77,58,.2);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price s{color:#7a857f;font-size:16px;display:block}
+.price .now{font:800 clamp(52px,6vw,66px)/.95 Outfit,sans-serif;color:var(--forest);letter-spacing:-.04em;white-space:nowrap}
+.price small{color:#53625a;font-size:14.5px;max-width:16ch;text-align:right;line-height:1.35}
+.box .btn{width:100%;justify-content:space-between}
+.safe{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:18px;font-size:13.5px;color:#53625a}
+.safe span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.safe svg{width:15px;height:15px}
+.guar{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center;margin-top:40px;max-width:520px;padding:20px;border-radius:28px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.seal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(155,203,60,.18),transparent 70%);box-shadow:inset 0 0 0 2px var(--lime);display:grid;place-items:center;text-align:center;font:800 34px/0.9 Outfit,sans-serif;color:var(--lime)}
+.seal small{display:block;font-size:11px;font-weight:600;color:#d4e0d8;margin-top:4px}
+.guar p{color:#d4e0d8;font-size:15.5px}
+/* faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,90px);align-items:start}
+.faq .core{padding:8px 30px}
+details{border-bottom:1px solid var(--hair)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;padding:22px 52px 22px 0;font:600 18px/1.35 Outfit,sans-serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:0;top:18px;width:34px;height:34px;border-radius:50%;background:var(--tray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7D4F' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:inset 0 0 0 1px var(--hair);transition:transform .6s var(--ease)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{padding:0 0 24px;color:var(--soft);max-width:62ch}
+.final{margin-top:clamp(80px,10vw,130px)}
+.final .core{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;padding:clamp(28px,4vw,48px);background:radial-gradient(60% 120% at 100% 0%,rgba(155,203,60,.25),transparent 60%),var(--forest);color:#fff}
+.final h3{font-size:clamp(28px,3.4vw,42px);max-width:18ch;letter-spacing:-.025em}
+footer{background:#0f1f17;color:#9fb3a6;font-size:14px;padding-block:64px calc(120px + env(safe-area-inset-bottom,0px))}
+footer .in{display:grid;gap:14px;max-width:820px;margin:0}
+footer b{color:#fff}
+/* barra fixa celular */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;background:rgba(20,51,38,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -16px rgba(0,0,0,.5);border-radius:99px;padding:7px 7px 7px 22px;display:flex;align-items:center;gap:12px;transform:translateY(160%);transition:transform .8s var(--ease)}
+.bar.on{transform:none}
+.bar .t{flex:1;font-size:13px;line-height:1.25;color:#b9cbbf}
+.bar .t b{display:block;color:#fff;font:700 18px Outfit,sans-serif;white-space:nowrap}
+.bar .btn{min-height:52px;padding:6px 6px 6px 20px;font-size:16px;gap:10px}
+.bar .btn .ic{width:40px;height:40px}
+/* entrada suave */
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in-view{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+@media(min-width:901px){.bar{display:none}footer{padding-bottom:64px}}
+@media(max-width:900px){
+ .hgrid,.anat,.ogrid,.faqgrid{grid-template-columns:minmax(0,1fr)}
+ .book{max-width:420px;margin-top:12px}
+ .anat .shell{transform:none;max-width:380px}
+ .pains,.extras{grid-template-columns:minmax(0,1fr)}
+ .ch,.ch.big,.ch.side,.ch.wide{grid-column:span 12;grid-row:auto}
+ .nav nav{display:none}
+}
+@media(max-width:700px){
+ .price small{text-align:left}
+ .fit{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
+ .cta .btn{width:100%;justify-content:space-between}
+ .ch.big ul{grid-template-columns:1fr}
+ .ch.big .ph{grid-template-columns:1fr 1fr;flex:none}.ch.big .ph img{aspect-ratio:4/3;height:auto;min-height:0}.ch.big .ph img+img{display:block}
+ .faq .core{padding:4px 20px}
+ .final .btn{width:100%;justify-content:space-between}
+ .guar{grid-template-columns:76px 1fr}.seal{width:76px;height:76px;font-size:28px}
+ .rail figure{flex-basis:72%}
+ .arrows{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,.js .rv{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="logo">Código <b>Proteico</b></div>
+  <nav><a href="#dentro">Receitas</a><a href="#paginas">Páginas</a><a href="#faq">Dúvidas</a></nav>
+  <a class="mini js-checkout" href="#oferta">Comprar</a>
+</header>
+
+<section class="band hero">
+  <div class="hgrid">
+    <div>
+      <span class="eyebrow">Ebook de receitas em PDF</span>
+      <h1>Comida com proteína, pronta na geladeira, <span>sem passar o domingo no fogão.</span></h1>
+      <p class="lead">56 receitas testadas para o café da manhã, a marmita do almoço e do jantar, o lanche e até o doce. Com o passo a passo para cozinhar uma vez e comer bem a semana toda.</p>
+      <div class="cta">
+        <a class="btn js-checkout" href="#oferta">Quero o Código Proteico <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <span class="pricehint">Acesso imediato<b class="js-preco">R$ 19,90</b></span>
+      </div>
+      <div class="facts">
+        <div><b>56</b>receitas</div>
+        <div><b>80</b>páginas</div>
+        <div><b>24</b>marmitas que congelam</div>
+        <div><b>8</b>listas e planners</div>
+      </div>
+    </div>
+    <div class="book float" aria-label="Capa e páginas do ebook">
+      <img class="pg b1" src="/img/p18.jpg" alt="Página de receita de café da manhã">
+      <img class="pg b2" src="/img/p31.jpg" alt="Página de receita de marmita">
+      <img class="cv" src="/img/capa.jpg" alt="Capa do ebook Código Proteico">
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="eyebrow rv">O problema</span>
+    <h2 class="rv">Você sabe que quer comer melhor. O difícil é o dia a dia.</h2>
+    <div class="pains">
+      <div class="shell pain rv d1" style="--tint:rgba(242,140,40,.12)"><div class="core">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#D9761A" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="17.5" r="10.5"/><path d="M16 11v6.5l4.5 3M12 3.5h8"/></svg></div>
+        <h3>Falta tempo</h3>
+        <p>Chega a hora do almoço e a saída mais rápida é pedir comida ou comer qualquer coisa.</p>
+      </div></div>
+      <div class="shell pain rv d2" style="--tint:rgba(226,96,63,.12)"><div class="core">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#E2603F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h22l-2.2 13.5H7.2z"/><path d="M10.5 13c0-3.6 2.5-6.5 5.5-6.5s5.5 2.9 5.5 6.5M12.5 19.5h7"/></svg></div>
+        <h3>Sempre o mesmo prato</h3>
+        <p>Frango com batata-doce todo dia cansa. Na terceira semana, ninguém aguenta mais.</p>
+      </div></div>
+      <div class="shell pain rv d3" style="--tint:rgba(46,125,79,.12)"><div class="core">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#2E7D4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13.5h22M11 4v5M21 4v5M12 20h8"/></svg></div>
+        <h3>Não sabe por onde começar</h3>
+        <p>O que comprar, quanto preparar, quanto tempo dura na geladeira, como congelar sem estragar.</p>
+      </div></div>
+    </div>
+    <p class="turn rv">O Código Proteico resolve isso com <b>receitas simples, ingredientes de mercado comum</b> e um método de organização que cabe numa tarde.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sand)" id="dentro">
+  <div class="in">
+    <span class="eyebrow rv">O que você recebe</span>
+    <h2 class="rv">56 receitas em 4 capítulos, do café ao doce</h2>
+    <p class="lead rv">Todas com foto, ingredientes, modo de preparo e informação nutricional estimada por porção.</p>
+    <div class="bento">
+      <article class="shell ch big rv" style="--c:var(--leaf)"><div class="core">
+        <div class="ph"><img src="/img/marmita-03.jpg" alt="Escondidinho de batata-doce com patinho"><img src="/img/marmita-09.jpg" alt="Bowl de salmão com arroz e edamame"></div>
+        <div class="tx"><div class="hd"><span class="n">24</span><div><h3>Marmitas de almoço e jantar</h3><p class="sub">4 porções cada, com tempo de geladeira e freezer</p></div></div>
+          <ul><li>Strogonoff leve de frango</li><li>Escondidinho de batata-doce com patinho</li><li>Lasanha de abobrinha à bolonhesa</li><li>Moqueca leve de peixe com arroz</li><li>Frango ao curry com grão-de-bico</li><li>Carne de panela com batata e cenoura</li><li>Bowl de salmão com arroz e edamame</li><li class="more">e mais 17 receitas</li></ul></div>
+      </div></article>
+      <article class="shell ch side rv d1" style="--c:var(--orange)"><div class="core">
+        <div class="ph"><img src="/img/cafe-02.jpg" alt="Panqueca de banana e aveia"><img src="/img/cafe-08.jpg" alt="Bowl de iogurte grego com frutas vermelhas"></div>
+        <div class="tx"><div class="hd"><span class="n">12</span><div><h3>Cafés da manhã</h3><p class="sub">Rápidos, alguns prontos na véspera</p></div></div>
+          <ul><li>Panqueca de banana e aveia com whey</li><li>Overnight oats de cacau</li><li>Cuscuz nordestino com ovos e queijo</li><li class="more">e mais 9 receitas</li></ul></div>
+      </div></article>
+      <article class="shell ch side rv d2" style="--c:var(--coral)"><div class="core">
+        <div class="ph"><img src="/img/lanche-02.jpg" alt="Grão-de-bico crocante"><img src="/img/lanche-01.jpg" alt="Homus com palitos de legumes"></div>
+        <div class="tx"><div class="hd"><span class="n">12</span><div><h3>Lanches</h3><p class="sub">Para levar na bolsa ou comer entre reuniões</p></div></div>
+          <ul><li>Grão-de-bico crocante temperado</li><li>Wrap de frango com molho de iogurte</li><li>Pão de queijo de batata-doce</li><li class="more">e mais 9 receitas</li></ul></div>
+      </div></article>
+      <article class="shell ch wide rv" style="--c:var(--berry)"><div class="core">
+        <div class="ph"><img src="/img/doce-02.jpg" alt="Brigadeiro de whey"><img src="/img/doce-04.jpg" alt="Cheesecake de pote com frutas vermelhas"></div>
+        <div class="tx"><div class="hd"><span class="n">8</span><div><h3>Doces com proteína</h3><p class="sub">Para quando bater a vontade de um docinho</p></div></div>
+          <ul><li>Brigadeiro de whey</li><li>Cheesecake de pote com frutas vermelhas</li><li>Brownie de grão-de-bico</li><li class="more">e mais 5 receitas</li></ul></div>
+      </div></article>
+      <article class="shell ch wide rv d1" style="--c:var(--forest)"><div class="core">
+        <div class="ph"><img src="/img/p14.jpg" alt="Página sobre o que congela bem" style="object-position:top"><img src="/img/p76.jpg" alt="Página do planner semanal" style="object-position:top"></div>
+        <div class="tx"><div class="hd"><span class="n">+</span><div><h3>Organização da cozinha</h3><p class="sub">O método para cozinhar uma vez e comer a semana toda</p></div></div>
+          <ul><li>Roteiro de 2 horas de preparo</li><li>Guia de congelar, descongelar e reaquecer</li><li>Listas de compras e planner para imprimir</li></ul></div>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="paginas">
+  <div class="in">
+    <span class="eyebrow rv">Por dentro do ebook</span>
+    <div class="railnav rv">
+      <h2 style="color:#fff">Veja como ficam as páginas</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <p class="lead rv">Layout limpo, letra grande e tudo numa página só. Dá para ler no celular ou imprimir e deixar na cozinha.</p>
+    <div class="rail rv" id="rail" tabindex="0" aria-label="Páginas de exemplo do ebook">
+      <figure><div class="fr"><img src="/img/p31.jpg" alt="Página da receita Escondidinho de batata-doce"></div><figcaption><b>Marmitas</b>Rendimento, tempo e conservação em destaque</figcaption></figure>
+      <figure><div class="fr"><img src="/img/p13.jpg" alt="Página A anatomia da marmita"></div><figcaption><b>Cozinha organizada</b>Como montar a marmita sem balança</figcaption></figure>
+      <figure><div class="fr"><img src="/img/p18.jpg" alt="Página da receita Panqueca de banana"></div><figcaption><b>Café da manhã</b>Passo a passo numerado</figcaption></figure>
+      <figure><div class="fr"><img src="/img/p10.jpg" alt="Página Rótulo em 30 segundos"></div><figcaption><b>Leitura de rótulos</b>O que olhar no mercado</figcaption></figure>
+      <figure><div class="fr"><img src="/img/p66.jpg" alt="Página da receita Brigadeiro de whey"></div><figcaption><b>Doces</b>Versões sem fogão</figcaption></figure>
+      <figure><div class="fr"><img src="/img/p76.jpg" alt="Página do planner semanal"></div><figcaption><b>Planner semanal</b>Para imprimir e preencher</figcaption></figure>
+    </div>
+    <p class="hint">Arraste para o lado para ver mais páginas.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in anat">
+    <div class="shell rv"><div class="core"><img src="/img/p54.jpg" alt="Exemplo de página de receita de lanche"></div></div>
+    <div>
+      <span class="eyebrow rv">Em cada receita</span>
+      <h2 class="rv">Tudo o que você precisa saber, numa página</h2>
+      <ul class="feat">
+        <li class="rv"><i>1</i><div><b>Rendimento e tempo</b><span>Você sabe antes de começar quantas porções vai fazer e quanto tempo leva.</span></div></li>
+        <li class="rv d1"><i>2</i><div><b>Proteína, calorias, carboidratos e gorduras</b><span>Valores estimados por porção, para você comparar receitas com facilidade.</span></div></li>
+        <li class="rv d2"><i>3</i><div><b>Como guardar e reaquecer</b><span>Quantos dias dura na geladeira, se vai ao freezer e como esquentar sem ressecar.</span></div></li>
+        <li class="rv d3"><i>4</i><div><b>Varie assim</b><span>Uma troca de ingrediente em cada receita, para não enjoar e usar o que tem em casa.</span></div></li>
+        <li class="rv d3"><i>5</i><div><b>Selos rápidos</b><span>25g+ de proteína, vegetariana, menos carbo, prato brasileiro e inspiração mediterrânea.</span></div></li>
+      </ul>
+      <p class="note">Os valores nutricionais são estimativas feitas a partir de tabelas de composição de alimentos e variam conforme marcas e medidas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--sand)">
+  <div class="in">
+    <span class="eyebrow rv">Além das receitas</span>
+    <h2 class="rv">O método para organizar a semana</h2>
+    <div class="extras">
+      <div class="shell ex rv"><div class="core"><div class="im"><img src="/img/p13.jpg" alt="Página sobre montagem de marmitas"></div><div class="tx"><h3>Cozinha organizada</h3><p>Despensa básica, tabela de proteína por 100 g, roteiro de 2 horas de preparo, tempos de cozimento e montagem das marmitas.</p></div></div></div>
+      <div class="shell ex rv d1"><div class="core"><div class="im"><img src="/img/p14.jpg" alt="Página sobre o que congela bem"></div><div class="tx"><h3>Congelar e reaquecer</h3><p>O que vai ao freezer, como descongelar com segurança e molhos e temperos para variar o sabor.</p></div></div></div>
+      <div class="shell ex rv d2"><div class="core"><div class="im"><img src="/img/p76.jpg" alt="Página do planner semanal"></div><div class="tx"><h3>Listas e planner para imprimir</h3><p>Lista de compras base, listas em branco, 2 planners semanais, controle do freezer e espaço para as suas favoritas.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="eyebrow rv">Sinceridade</span>
+    <h2 class="rv">Este ebook é para você?</h2>
+    <div class="fit">
+      <div class="shell yes rv"><div class="core"><h3>É para você se</h3>
+        <ul>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Quer incluir mais proteína nas refeições de um jeito gostoso.</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Leva marmita para o trabalho ou quer parar de depender de delivery.</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Treina e gosta de saber quanto de proteína tem no prato.</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Cozinha o básico e quer receitas com ingredientes de supermercado.</li>
+        </ul></div></div>
+      <div class="shell no rv d1"><div class="core"><h3>Não é para você se</h3>
+        <ul>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Procura uma dieta ou um cardápio fechado. Este é um livro de receitas e organização, não um plano alimentar.</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Precisa de orientação para uma condição de saúde. Nesse caso, o caminho é um nutricionista ou médico.</li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Quer um livro impresso. O Código Proteico é digital, em PDF.</li>
+        </ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band offer" id="oferta">
+  <div class="in ogrid">
+    <div>
+      <span class="eyebrow rv">Oferta</span>
+      <h2 class="rv">Tudo o que vem no Código Proteico</h2>
+      <p class="lead rv" style="color:#cfdcd4">Pagamento único. Você recebe o acesso por e-mail logo após a confirmação e pode baixar o PDF no celular, tablet ou computador.</p>
+      <div class="guar rv">
+        <div class="seal"><span>7<small>dias de garantia</small></span></div>
+        <p>Se não gostar, peça o reembolso em até 7 dias após a compra, direto pela plataforma de pagamento. Sem perguntas.</p>
+      </div>
+    </div>
+    <div class="shell rv d1"><div class="box">
+      <div class="row"><img src="/img/capa.jpg" alt="Capa do ebook"><div><h3>Ebook Código Proteico</h3><p class="tag">80 páginas em PDF</p></div></div>
+      <ul>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>56 receitas</b> com foto e passo a passo</span></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>12 cafés, 24 marmitas, 12 lanches e 8 doces</span></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Guia de cozinha organizada, compras e congelamento</span></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Listas de compras e planner semanal para imprimir</span></li>
+        <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Acesso imediato após a confirmação</span></li>
+      </ul>
+      <div class="price">
+        <div><s class="js-precode" hidden></s><span class="now js-preco">R$ 19,90</span></div>
+        <small class="js-parcelas">pagamento único, sem mensalidade</small>
+      </div>
+      <a class="btn js-checkout" href="#oferta">Comprar agora <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <div class="safe">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Compra segura</span>
+        <span>Pix, cartão ou boleto</span>
+        <span>Acesso imediato</span>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <div class="faqgrid">
+      <div><span class="eyebrow rv">Dúvidas</span><h2 class="rv">Perguntas frequentes</h2><p class="lead rv">Não achou sua resposta? Fale com a gente pelo contato no fim da página.</p></div>
+      <div class="shell faq rv"><div class="core">
+        <details><summary>Como recebo o ebook?</summary><p>Logo após a confirmação do pagamento, você recebe um e-mail com o link de acesso para baixar o PDF. No Pix e no cartão, a confirmação costuma ser imediata. No boleto, pode levar até 3 dias úteis.</p></details>
+        <details><summary>É uma dieta?</summary><p>Não. O Código Proteico é um livro de receitas e de organização de cozinha. Ele não traz cardápio, plano alimentar nem prescrição. Para orientação individual, procure um nutricionista.</p></details>
+        <details><summary>Preciso de whey para fazer as receitas?</summary><p>Não. A maioria das receitas usa ovos, frango, carne, peixe, iogurte, queijos e leguminosas. Onde o whey aparece, a receita traz uma alternativa sem ele.</p></details>
+        <details><summary>Tem receitas vegetarianas?</summary><p>Sim. Várias receitas são vegetarianas e estão marcadas com um selo próprio, como o tofu crocante, o dal de lentilha e o homus.</p></details>
+        <details><summary>As marmitas podem ser congeladas?</summary><p>Cada receita diz se vai ao freezer, por quanto tempo dura e como reaquecer. O livro também tem um capítulo só sobre congelar e descongelar com segurança.</p></details>
+        <details><summary>Consigo ler no celular?</summary><p>Sim. O PDF abre em qualquer celular, tablet ou computador. As listas e o planner foram feitos para imprimir, se você preferir.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria plataforma de pagamento, como garante o Código de Defesa do Consumidor para compras online.</p></details>
+      </div></div>
+    </div>
+    <div class="shell final rv"><div class="core">
+      <h3>Comece a próxima semana com a geladeira organizada.</h3>
+      <a class="btn js-checkout" href="#oferta">Quero o Código Proteico <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+    </div></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <p><b>Código Proteico</b></p>
+    <p>Este ebook é um material informativo de culinária e organização. Ele não é um plano alimentar, não faz prescrição e não substitui a orientação individual de nutricionista, médico ou outro profissional de saúde. Os valores nutricionais são estimativas. Resultados individuais não são prometidos.</p>
+    <p>Fotos das receitas: Unsplash. Este site não é afiliado ao Facebook, Instagram, Google ou TikTok.</p>
+    <p class="js-contato">Contato: contato@seudominio.com.br</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="t"><b class="js-preco">R$ 19,90</b>56 receitas em PDF</div>
+  <a class="btn js-checkout" href="#oferta" tabindex="-1">Quero o meu <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+</div>
+
+<script>
+{
+  /* ====== TROQUE AQUI ======
+     checkout: link do checkout (Hotmart, Kiwify, Eduzz...).
+     preco / precoDe / parcelas / contato: textos exibidos na página.
+     Deixe precoDe vazio ("") para esconder o preço riscado. */
+  const CONFIG = {
+    checkout: "",
+    preco: "R$ 19,90",
+    precoDe: "",
+    parcelas: "pagamento único, sem mensalidade",
+    contato: "Contato: contato@seudominio.com.br"
+  };
+
+  const set = (sel, txt) => document.querySelectorAll(sel).forEach(el => { el.textContent = txt; el.hidden = !txt; });
+  set('.js-preco', CONFIG.preco);
+  set('.js-precode', CONFIG.precoDe);
+  set('.js-parcelas', CONFIG.parcelas);
+  set('.js-contato', CONFIG.contato);
+  if (CONFIG.checkout) document.querySelectorAll('.js-checkout').forEach(a => { a.href = CONFIG.checkout; });
+
+  /* entrada suave ao rolar */
+  const els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const ioRv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); ioRv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => ioRv.observe(el));
+    setTimeout(() => els.forEach(el => el.classList.add('in-view')), 4000);
+  }
+
+  /* setas das páginas */
+  const rail = document.getElementById('rail');
+  const step = () => (rail.querySelector('figure')?.offsetWidth || 280) + 24;
+  document.getElementById('prev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('next').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  /* barra fixa no celular */
+  const bar = document.getElementById('bar');
+  const hero = document.querySelector('.hero');
+  const offer = document.getElementById('oferta');
+  let heroGone = false, offerIn = false;
+  const upd = () => { const on = heroGone && !offerIn; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+  const ioHero = new IntersectionObserver(e => { heroGone = !e[0].isIntersecting; upd(); });
+  const ioOffer = new IntersectionObserver(e => { offerIn = e[0].isIntersecting; upd(); });
+  ioHero.observe(hero); ioOffer.observe(offer);
+}
+</script>
+
+</body>
+</html>
