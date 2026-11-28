@@ -1,5 +1,5 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/receitas-proteicas", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/receitas-proteicas", "destination": "/" }],
   "headers": [{ "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }]
 }
